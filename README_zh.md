@@ -1,13 +1,12 @@
 <div align="center">
 
-# <img src="docs/assets/imgs/venus.png" alt="VenusOCR Logo" width="42"> VenusOCR 2.0
-
-### Towards Efficient and Effective Document Parsing
+# <img src="docs/assets/imgs/venus.png" alt="VenusOCR Logo" width="42"> VenusOCR 2.0: Towards Efficient and Effective Document Parsing
 
 [English](README.md) | 简体中文
 
 [![Paper](https://img.shields.io/badge/Paper-arXiv-b31b1b.svg?logo=arxiv)](https://arxiv.org/pdf/2611.32617)
 [![Model](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model-yellow)](https://huggingface.co/flow3rdown/VenusOCR)
+[![Demo](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Space-blue)](https://huggingface.co/spaces/flow3rdown/VenusOCR)
 
 </div>
 
@@ -15,7 +14,7 @@
 
 **VenusOCR 2.0** 是一款轻量、高效的端到端文档解析系统，面向 **文本、公式与表格** 的结构化识别，可将 PDF 与文档图片直接转换为干净的 Markdown，并保留版面可视化结果。
 
-本仓库提供完整的 **VenusOCR 2.0 推理 SDK**：涵盖文档加载、版面分析、区域识别、阅读顺序恢复与结果导出，支持 **vLLM 服务部署**、**命令行工具（CLI）**、**Python API**、**目录并发批处理** 及 **Gradio Web Demo**。
+本仓库提供完整的 **VenusOCR 2.0 推理 SDK**：涵盖文档加载、版面分析、区域识别、阅读顺序恢复与结果导出，支持 **vLLM 服务部署**、**命令行工具（CLI）**、**Python API**、**目录并发批处理** 及 **Gradio Web Demo**；同时提供 [Hugging Face Space](https://huggingface.co/spaces/flow3rdown/VenusOCR) 在线体验。
 
 <div align="center">
 <img src="docs/assets/imgs/overview.png" alt="VenusOCR 2.0 效果与解码效率总览" width="100%">
@@ -91,6 +90,8 @@ hf download PaddlePaddle/PP-DocLayoutV3_safetensors --local-dir ./models/PP-DocL
 ## 🚀 快速开始
 
 使用过程分为两步：**先启动识别服务，再执行文档解析**。
+
+> 💡 不想安装环境？可直接访问 [Hugging Face Space](https://huggingface.co/spaces/flow3rdown/VenusOCR) 在线体验。
 
 ### 1. 启动识别服务
 
@@ -197,7 +198,9 @@ with VenusOCR(overrides={
 
 ### 4. Gradio Web Demo
 
-启动交互式网页界面，实时预览 Markdown、版面检测框以及第一页的结构化 JSON：
+无需本地部署即可在线试用：**[Hugging Face Space](https://huggingface.co/spaces/flow3rdown/VenusOCR)**。
+
+或在本地启动交互式网页界面，实时预览 Markdown、版面检测框以及第一页的结构化 JSON：
 
 ```bash
 venusocr demo --host 127.0.0.1 --port 7860 \

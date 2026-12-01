@@ -1,13 +1,12 @@
 <div align="center">
 
-# <img src="docs/assets/imgs/venus.png" alt="VenusOCR Logo" width="42"> VenusOCR 2.0
-
-### Towards Efficient and Effective Document Parsing
+# <img src="docs/assets/imgs/venus.png" alt="VenusOCR Logo" width="42"> VenusOCR 2.0: Towards Efficient and Effective Document Parsing
 
 English | [简体中文](README_zh.md)
 
 [![Paper](https://img.shields.io/badge/Paper-arXiv-b31b1b.svg?logo=arxiv)](https://arxiv.org/pdf/2611.32617)
 [![Model](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model-yellow)](https://huggingface.co/flow3rdown/VenusOCR)
+[![Demo](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Space-blue)](https://huggingface.co/spaces/flow3rdown/VenusOCR)
 
 </div>
 
@@ -15,7 +14,7 @@ English | [简体中文](README_zh.md)
 
 **VenusOCR 2.0** is a lightweight, high-throughput document parsing system built for **text, formulas, and tables**. It converts PDFs and document images into clean, structured Markdown with layout visualizations.
 
-This repository provides the **VenusOCR 2.0 Inference SDK**, including document loading, layout detection, region recognition, reading-order recovery, and result export via **vLLM serving**, **CLI**, **Python API**, **concurrent directory batching**, and a **Gradio Web Demo**.
+This repository provides the **VenusOCR 2.0 Inference SDK**, including document loading, layout detection, region recognition, reading-order recovery, and result export via **vLLM serving**, **CLI**, **Python API**, **concurrent directory batching**, and a **Gradio Web Demo**. An online demo is available on [Hugging Face Space](https://huggingface.co/spaces/flow3rdown/VenusOCR).
 
 <div align="center">
 <img src="docs/assets/imgs/overview.png" alt="VenusOCR 2.0 Accuracy and Decoding Efficiency Overview" width="100%">
@@ -91,6 +90,8 @@ hf download PaddlePaddle/PP-DocLayoutV3_safetensors --local-dir ./models/PP-DocL
 ## 🚀 Quick Start
 
 Running VenusOCR takes two steps: **start the recognition server**, then **parse documents**.
+
+> 💡 Prefer to try it without installing anything? Use the hosted demo on [Hugging Face Space](https://huggingface.co/spaces/flow3rdown/VenusOCR).
 
 ### 1. Start the Recognition Server
 
@@ -197,7 +198,9 @@ with VenusOCR(overrides={
 
 ### 4. Gradio Web Demo
 
-Launch an interactive web UI to preview Markdown, layout boxes, and first-page JSON:
+Try it online without any local setup: **[Hugging Face Space](https://huggingface.co/spaces/flow3rdown/VenusOCR)**.
+
+Or launch an interactive web UI locally to preview Markdown, layout boxes, and first-page JSON:
 
 ```bash
 venusocr demo --host 127.0.0.1 --port 7860 \
